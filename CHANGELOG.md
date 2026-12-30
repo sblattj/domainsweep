@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-30
+
+### Changed
+
+- The closing summary, `--help` and the README say what a run did not look at:
+  trademarks, app stores, GitHub and products at another address. "Available" is about the domain only, not the name.
+  `--json` output is unchanged.
+
 ## [0.3.0] - 2026-12-30
 
 ### Fixed
@@ -79,7 +87,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Node ESM build (`dist/`) with type declarations, so the CLI runs under plain
   `node` (>= 20) via `npx` as well as under Bun.
 
-[unreleased]: https://github.com/sblattj/domainsweep/compare/v0.3.0...HEAD
+[unreleased]: https://github.com/sblattj/domainsweep/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/sblattj/domainsweep/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/sblattj/domainsweep/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/sblattj/domainsweep/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/sblattj/domainsweep/compare/v0.1.0...v0.1.1

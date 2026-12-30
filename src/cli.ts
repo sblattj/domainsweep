@@ -7,7 +7,7 @@ import { generateVariants, normalizeName } from "./variants.ts";
 import { parseTldList, rankCandidates } from "./rank.ts";
 import { checkAll, createChecker } from "./check/index.ts";
 
-const VERSION = "0.3.0";
+const VERSION = "0.3.1";
 
 const USAGE = `domainsweep v${VERSION} — find free domain names
 
@@ -39,6 +39,9 @@ Environment (see also ~/.config/domainsweep/.env and ./.env):
   DOMAIN_CONCURRENCY     parallelism    (default: 6)
   DOMAIN_TIMEOUT_MS      per lookup     (default: 8000)
   DOMAIN_CACHE_DIR       cache location (default: ~/.cache/domainsweep)
+
+Checks domain names only. A free domain is not a free name: trademarks, app stores,
+GitHub and products living at another address are not checked.
 
 Exit codes: 0 = at least one available domain, 1 = none, 2 = usage error.
 `;
@@ -178,7 +181,9 @@ async function main(rawArgv: string[]): Promise<number> {
     const secs = ((Date.now() - started) / 1000).toFixed(1);
     note(
       `\n${tally.available} available · ${tally.taken} taken · ${tally.unknown} unknown` +
-        ` in ${secs}s${interrupted ? " (interrupted)" : ""}\n`,
+        ` in ${secs}s${interrupted ? " (interrupted)" : ""}\n` +
+        `Domains only: a free domain is not a free name. Not checked: trademarks, app stores, GitHub, ` +
+        `or products living at another address.\n`,
     );
   };
 

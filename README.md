@@ -5,6 +5,9 @@ is actually free — the exact name plus its lookalike variants, across TLDs **i
 your priority order**, using RDAP, WHOIS port 43 and DNS directly. No API key, no
 signup, no LLM.
 
+It checks domain names only. A free domain is not a free name: it does not look at
+trademarks, app stores, GitHub, or whether a product already lives at another address.
+
 [![npm](https://img.shields.io/npm/v/domainsweep)](https://www.npmjs.com/package/domainsweep)
 [![CI](https://github.com/sblattj/domainsweep/actions/workflows/ci.yml/badge.svg)](https://github.com/sblattj/domainsweep/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -14,21 +17,19 @@ signup, no LLM.
 ```
 $ domainsweep scryb --first 3
 scryb: exact + 25 variants × 16 tlds → checking 80 candidates (limit 80) in name-major order
-✗ scryb.com    taken      dns   269ms
-✗ scryb.ai     taken      dns   349ms
-? scryb.io     unknown    whois: dropping (backorder/auction), not registrable today
-✓ scryb.co     available  whois 1402ms
-✗ scryb.app    taken      dns   744ms
-✗ scryb.dev    taken      dns   841ms
-✓ scryb.live   available  rdap  1340ms
-✗ scryb.me     taken      dns   688ms
-✗ scryb.net    taken      dns   510ms
-✓ scryb.org    available  rdap  783ms
+✗ scryb.com      taken      dns   78ms
+✗ scryb.ai       taken      dns   164ms
+✓ scryb.io       available  whois 558ms
+✓ scryb.co       available  whois 297ms
+✗ scryb.app      taken      dns   294ms
+✗ scryb.dev      taken      dns   190ms
+✓ scryb.live     available  rdap  572ms
 
-3 available · 6 taken · 1 unknown in 2.3s
+3 available · 4 taken · 0 unknown in 1.8s
+Domains only: a free domain is not a free name. Not checked: trademarks, app stores, GitHub, or products living at another address.
 ```
 
-(Real output, 2026-09-02.)
+(Real output, 2026-12-30.)
 
 ## Is this for you?
 
