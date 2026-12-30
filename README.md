@@ -70,13 +70,21 @@ variant. So for `scryb` the head of the list is exactly the order you would try
 by hand:
 
 ```
-scryb.com → scryb.ai → scryb.io → … → scryb.live → scryb.me → scrib.com → scr1b.com
+scryb.com → scryb.ai → scryb.io → … → scryb.live → scryb.me → scrib.com → scrib.ai → …
 ```
 
 Variants come in tiers, in `DOMAIN_VARIANTS` order: tier 0 is the exact name,
 then by default `spelling` (scryb → scrib, skryb, scrybe), `leet` (scryb → scr1b,
 5cryb), `affix` (getscryb, scrybhq) and `vowel` (scrb, scrub). Reorder the
 strategies to reorder the tiers.
+
+When `DOMAIN_LIMIT` is too small for every name on every TLD, it is shared: the
+exact name keeps all its TLDs, then each variant gets its first TLD (`.com`), then
+its second, until the limit is spent. So a default run looks at `getscryb.com` and
+`scrybapp.com`, not only at more spellings. With a limit below the number of TLDs
+plus variants (16 + 25 by default) the last tiers get nothing: to be sure of the
+affix forms, ask for them with `--variants affix --tlds com`.
+
 `--by-tld` flips to TLD-major order: every name on `.com` first, then every name
 on `.ai`, and so on.
 
@@ -178,9 +186,9 @@ const results = await hunt("scryb", { sortKey: ["com", "ai"], stopAfterAvailable
 console.log(results.filter((r) => r.status === "available").map((r) => r.domain));
 ```
 
-`loadConfig`, `generateVariants`, `normalizeName`, `rankCandidates`,
-`parseTldList`, `createChecker` and `checkAll` are all exported too. Zero runtime
-dependencies.
+`loadConfig`, `generateVariants`, `affixVariants` (every `getNAME` / `NAMEapp` form
+of a name, uncapped), `normalizeName`, `rankCandidates`, `parseTldList`,
+`createChecker` and `checkAll` are all exported too. Zero runtime dependencies.
 
 To check single domains with the result cache on (another tool calling the
 checker many times, say), pass `results`:

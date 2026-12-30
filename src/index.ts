@@ -11,7 +11,7 @@ export type {
 } from "./types.ts";
 
 export { DEFAULTS, DEFAULT_SORT_KEY, DEFAULT_VARIANTS, loadConfig } from "./config.ts";
-export { generateVariants, normalizeName } from "./variants.ts";
+export { affixVariants, generateVariants, normalizeName } from "./variants.ts";
 export { parseTldList, rankCandidates } from "./rank.ts";
 export { checkAll, createChecker } from "./check/index.ts";
 
@@ -40,6 +40,7 @@ export async function hunt(
 ): Promise<Array<Candidate & CheckResult>> {
   const { byTld, stopAfterAvailable, onResult, ...cfgOverrides } = overrides;
   const cfg: Config = { ...loadConfig(), ...cfgOverrides };
+  cfg.limit ??= loadConfig().limit; // `limit: undefined` means "not set"
 
   const label = normalizeName(name);
   const variants = generateVariants(label, { variants: cfg.variants, maxVariants: cfg.maxVariants });

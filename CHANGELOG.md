@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
+### Fixed
+
+- A default run now reaches the addresses products use when the plain name is
+  taken (`getNAME.com`, `NAMEapp.com`, `tryNAME.com`, ...). Before, the 80 checks
+  went to the first five spellings on all 16 endings, so no affix form was ever
+  checked. The limit is now shared: the exact name keeps every ending, then every
+  variant gets its first ending, then its second, until the limit is spent. The
+  print order is still name by name. In return, a spelling is no longer checked on
+  every ending (`scrib.dev`) unless `DOMAIN_LIMIT` has room for it, and `--first N`
+  can stop on other domains than before.
+
+### Changed
+
+- `affix` forms are ordered most common first (`get`, `app`, `try`, `use`, `hq`,
+  ...), so the variant cap no longer cuts `NAMEapp`. Added `join`, `with` and
+  `meet`. In a default run `app`, `hq` and `join` take the place of `my`, `hey` and
+  `go`.
+
+### Added
+
+- Library: `affixVariants(name)` returns every affix form of a name, uncapped.
+
 ## [0.2.0] - 2026-11-22
 
 ### Added
@@ -55,7 +79,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Node ESM build (`dist/`) with type declarations, so the CLI runs under plain
   `node` (>= 20) via `npx` as well as under Bun.
 
-[unreleased]: https://github.com/sblattj/domainsweep/compare/v0.2.0...HEAD
+[unreleased]: https://github.com/sblattj/domainsweep/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/sblattj/domainsweep/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/sblattj/domainsweep/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/sblattj/domainsweep/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/sblattj/domainsweep/releases/tag/v0.1.0

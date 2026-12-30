@@ -27,13 +27,19 @@ export function parseTldList(raw: string | undefined, fallback: string[]): strin
  * Default is name-major — every TLD for a variant before moving to the next
  * variant (scryb.com, scryb.live, scryb.me, scrib.com, ...). `byTld: true`
  * flips it to TLD-major (scryb.com, scrib.com, ..., scryb.ai, ...).
+ *
+ * When `limit` is too small for everything, name-major shares it out: the exact
+ * name (tier 0, first in the list) keeps every TLD, then each other variant gets its
+ * first TLD, then each its second, until the limit is spent. Cutting the list
+ * at the limit instead would spend it all on the first few spellings.
  */
 export function rankCandidates(
   variants: Variant[],
   sortKey: string[],
   opts: { byTld?: boolean; limit: number },
 ): Candidate[] {
-  const limit = Math.max(0, opts.limit);
+  // A missing limit (possible from untyped callers) means none, not zero.
+  const limit = Number.isNaN(Number(opts.limit)) ? Infinity : Math.max(0, Math.floor(opts.limit));
   if (limit === 0) return [];
 
   const seen = new Set<string>();
@@ -65,12 +71,14 @@ export function rankCandidates(
       }
     }
   } else {
-    for (const v of variants) {
-      for (const tld of tlds) {
-        if (out.length >= limit) return out;
-        emit(v, tld);
-      }
-    }
+    const exact = variants[0]?.tier === 0 ? 1 : 0;
+    const rest = variants.length - exact;
+    // How many endings each variant gets; past "all of them" the limit no longer matters.
+    const left = Math.min(Math.max(0, limit - exact * tlds.length), rest * tlds.length);
+    variants.forEach((v, i) => {
+      const share = i < exact ? limit : Math.floor(left / rest) + (i - exact < left % rest ? 1 : 0);
+      for (const tld of tlds.slice(0, share)) emit(v, tld);
+    });
   }
   return out;
 }

@@ -154,14 +154,47 @@ function leetEdits(name: string): Edit[] {
  * affix
  * ------------------------------------------------------------------ */
 
-const PREFIXES = ["get", "try", "use", "my", "hey", "go"];
-const SUFFIXES = ["app", "hq", "ai", "labs", "ly", "ify", "io", "hub"];
+/**
+ * The forms products use when the plain name is taken, most common first. A capped run draws
+ * from the front, so "get" and "app" must stay ahead of the rarer ones.
+ */
+const AFFIXES: { prefix?: string; suffix?: string }[] = [
+  { prefix: "get" },
+  { suffix: "app" },
+  { prefix: "try" },
+  { prefix: "use" },
+  { suffix: "hq" },
+  { prefix: "join" },
+  { prefix: "go" },
+  { prefix: "my" },
+  { suffix: "ai" },
+  { prefix: "with" },
+  { suffix: "labs" },
+  { suffix: "io" },
+  { prefix: "hey" },
+  { prefix: "meet" },
+  { suffix: "hub" },
+  { suffix: "ly" },
+  { suffix: "ify" },
+];
 
 function affixEdits(name: string): Edit[] {
-  return [
-    ...PREFIXES.map((p) => ({ name: p + name, note: `+${p}` })),
-    ...SUFFIXES.map((s) => ({ name: name + s, note: `+${s}` })),
-  ];
+  return AFFIXES.map(({ prefix = "", suffix = "" }) => ({
+    name: `${prefix}${name}${suffix}`,
+    note: `+${prefix || suffix}`,
+  }));
+}
+
+/**
+ * Every affix form of a name (getNAME, NAMEapp, ...), uncapped, most common first. For a caller
+ * that wants to look at the addresses a product with this name would use, not at spellings.
+ */
+export function affixVariants(name: string): Variant[] {
+  const exact = normalizeName(name);
+  if (!isValidLabel(exact)) return [];
+  return affixEdits(exact)
+    .filter((e) => isValidLabel(e.name))
+    .map((e) => ({ name: e.name, tier: 1, strategy: "affix", note: e.note }));
 }
 
 /* ------------------------------------------------------------------ *
